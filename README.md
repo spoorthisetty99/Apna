@@ -27,7 +27,9 @@ https://github.com/user-attachments/assets/2628b75f-7ef5-4f4a-94fb-328cbb65ba4e
 
 ![Owner dashboard overview](docs/media/owner-dashboard.png)
 
-## Tech stack
+## Tech stack and Architecture
+<img width="4090" height="1214" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/8b741f1b-e50b-483a-81cd-5b52c7922fe3" />
+
 
 - **Backend:** Python 3.10+, FastAPI and Uvicorn.
 - **AI:** Ollama with Qwen3 for understanding customer orders and handling the owner chat.
@@ -126,29 +128,8 @@ suggestions are translated for the selected kiosk language and send as regular c
    chat can't reach those tools at all.
 6. Every MCP call is listed live under "Live MCP tool calls". "Reset demo" restores the starting data.
 
-## Test without the web screens
-
-```powershell
-python cli.py check      # no LLM: starts all 4 servers and runs the order through the tools directly
-python cli.py            # chat as Priya in the terminal
-python cli.py owner      # chat as the owner
-```
-
-Test a single server by hand in the MCP Inspector:
-
-```powershell
-mcp dev servers/inventory_mcp.py
-```
 
 ## How it works
-
-```
-Customer screen ─┐                    ┌─ inventory-mcp  products, Hinglish aliases, stock, substitutes
-                 ├─ agent (FastAPI) ──┼─ billing-mcp    bills, UPI link, udhaar ledger
-Owner screen ────┘   + Ollama LLM     ├─ memory-mcp     customers, purchase history, usual order
-                     + policy         └─ supplier-mcp   reorder drafts
-                                       (all share data/kirana.db)
-```
 
 - **agent/hub.py** starts every server in `servers.json` and merges their tools into one list, prefixed with the
   server name (`inventory__search_product`) so names never clash. Each server only gets the keys listed for it.
