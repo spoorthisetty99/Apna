@@ -1,4 +1,5 @@
 # Kirana Store Agent
+<img width="1291" height="697" alt="image" src="https://github.com/user-attachments/assets/33866431-f4e5-41d9-9bd7-7676d039d307" />
 
 An AI agent that runs a small kirana store through four MCP servers: inventory, billing, customer memory and supplier.
 It understands Hinglish orders, remembers what each customer bought, offers real substitutes when something is out
