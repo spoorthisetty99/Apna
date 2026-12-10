@@ -11,6 +11,11 @@ Built for the MCP Bangalore hackathon (Problem Statement 3).
 
 The screenshots below show the owner dashboard and customer kiosk. [Watch the short screen recording](docs/media/demo-tour.webm).
 
+## Live demo
+
+- [Owner dashboard](https://9f88ksk2-8000.inc1.devtunnels.ms/)
+- [Customer kiosk](https://9f88ksk2-8000.inc1.devtunnels.ms/customer)
+
 | Customer kiosk | Customer message suggestions |
 |---|---|
 | ![Customer kiosk welcome screen](docs/media/customer-welcome.png) | ![Customer kiosk chat with order suggestions](docs/media/customer-suggestions.png) |
