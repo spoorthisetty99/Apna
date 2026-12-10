@@ -22,6 +22,47 @@ The screenshots below show the owner dashboard and customer kiosk. [Watch the sh
 
 ![Owner dashboard overview](docs/media/owner-dashboard.png)
 
+## Tech stack
+
+- **Backend:** Python 3.10+, FastAPI and Uvicorn.
+- **AI:** Ollama with Qwen3 for understanding customer orders and handling the owner chat.
+- **Tool integration:** the MCP Python SDK (FastMCP). Four local MCP servers provide inventory, billing, customer memory and supplier tools.
+- **Data:** SQLite for live store data; CSV files seed the demo products, aliases, customers, suppliers and purchase history.
+- **Frontend:** plain HTML, CSS and JavaScript, served by FastAPI with no frontend build step.
+- **Voice:** Sarvam speech-to-text for Hinglish when `SARVAM_API_KEY` is configured, with faster-whisper as a local fallback.
+- **Payments display:** `qrcode` creates a UPI payment QR code; the demo does not verify payments through a payment gateway.
+
+## Features
+
+- Take orders by voice or text in Hinglish, English or Hindi, with tappable message suggestions to get started.
+- Match everyday product names and aliases to the store catalog, and ask about a customer's previous purchases.
+- Check stock before billing and offer in-stock alternatives when an item is unavailable.
+- Create itemized bills, generate a UPI QR code, or add a bill to the customer's udhaar balance.
+- Update inventory after a bill, highlight low stock and prepare supplier reorder drafts for owner approval.
+- Give the owner a dashboard for inventory, demand, bills, customers, udhaar and approvals, plus a store chat for common questions and requested changes.
+- Keep owner tools out of the customer chat, require owner approval for requested store changes, and show MCP activity in the live activity log.
+- Reset the demo data from the owner dashboard for another walkthrough.
+
+## User guide
+
+### Customer story: Priya places her usual order
+
+1. Open the [customer kiosk](https://9f88ksk2-8000.inc1.devtunnels.ms/customer) and select Priya, or find a customer by name or phone number.
+2. Tap a suggested message or type/say an order, such as “2 Maggi, ek doodh, aur pichli baar wala biscuit.”
+3. The agent checks Priya's purchase history and the live stock. If Good Day is out, it offers available substitutes.
+4. Choose a substitute if needed, review the bill and UPI QR, then choose the payment option. The demo also lets a customer put the bill on udhaar.
+5. After the session ends, the kiosk clears the chat for the next customer.
+
+### Store-owner story: keep stock and accounts in view
+
+1. Open the [owner dashboard](https://9f88ksk2-8000.inc1.devtunnels.ms/) to see today's bills, sales, low-stock products and pending approvals.
+2. Review inventory, demand, customer history, supplier orders and the udhaar ledger from the side navigation.
+3. Ask the store agent questions such as “Kya kya khatam ho raha hai?” or “Kiska udhaar baaki hai?”
+4. For a requested change, such as updating a price or adding stock, review the proposed action in Approvals and approve or reject it.
+5. Approve or reject supplier reorder drafts, then use **Reset demo data** when you want to start the walkthrough over.
+
+The kiosk's **Paid by UPI** action records the bill as paid in this demo; it does not confirm payment with a bank or UPI provider.
+
 ## Run it
 
 Needs Python 3.10+ and [Ollama](https://ollama.com).
@@ -58,7 +99,7 @@ The first reply takes 10–20 seconds while Ollama loads the model. After that, 
 
 On macOS or Linux, use `source .venv/bin/activate` and `cp .env.example .env`.
 
-## Demo script
+## Suggested walkthrough
 
 ### Customer chat suggestions
 
