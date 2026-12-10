@@ -9,7 +9,12 @@ Built for the MCP Bangalore hackathon (Problem Statement 3).
 
 ## Screenshots and demo
 
-The screenshots below show the owner dashboard and customer kiosk. [Watch the short screen recording](docs/media/demo-tour.webm).
+The screenshots below show the owner dashboard and customer kiosk.
+
+
+https://github.com/user-attachments/assets/2628b75f-7ef5-4f4a-94fb-328cbb65ba4e
+
+
 
 ## Live demo
 
