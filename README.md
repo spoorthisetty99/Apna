@@ -7,6 +7,16 @@ owner approves.
 
 Built for the MCP Bangalore hackathon (Problem Statement 3).
 
+## Screenshots and demo
+
+The screenshots below show the owner dashboard and customer kiosk. [Watch the short screen recording](docs/media/demo-tour.webm).
+
+| Customer kiosk | Customer message suggestions |
+|---|---|
+| ![Customer kiosk welcome screen](docs/media/customer-welcome.png) | ![Customer kiosk chat with order suggestions](docs/media/customer-suggestions.png) |
+
+![Owner dashboard overview](docs/media/owner-dashboard.png)
+
 ## Run it
 
 Needs Python 3.10+ and [Ollama](https://ollama.com).
