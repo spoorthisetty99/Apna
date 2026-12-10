@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirana counter</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Kirana counter <span class="muted">customer chat</span></h1>
+  <label>Customer
+    <select id="customer"></select>
+  </label>
+  <a href="/owner" target="_blank">Open owner screen</a>
+</header>
+<main class="customer">
+  <section class="card chat">
+    <div id="messages"></div>
+    <form id="form">
+      <input id="text" autocomplete="off" placeholder="Bhaiya, 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha">
+      <button type="button" id="mic" title="Speak your order">🎤 Bolo</button>
+      <button>Send</button>
+    </form>
+    <div class="samples">
+      <button class="sample">Bhaiya, 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha</button>
+      <button class="sample">Haan Bourbon de do</button>
+      <button class="sample">Mera udhaar kitna hai?</button>
+    </div>
+  </section>
+  <section class="card" id="billCard">
+    <h2>Bill</h2>
+    <div id="bill" class="muted">No bill yet</div>
+  </section>
+</main>
+<script src="/js/voice.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+let customerId = null;
+
+async function loadCustomers() {
+  const data = await (await fetch('/api/customers')).json();
+  $('customer').innerHTML = data.customers.map(c => `<option value="${c.customer_id}">${c.name}</option>`).join('');
+  customerId = Number($('customer').value);
+}
+function clearCounter() { $('messages').innerHTML = ''; $('bill').innerHTML = 'No bill yet'; }
+$('customer').onchange = () => { customerId = Number($('customer').value); clearCounter(); };
+
+function add(who, text) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.textContent = text;
+  $('messages').appendChild(div);
+  $('messages').scrollTop = 1e9;
+  return div;
+}
+
+function showBill(b) {
+  const lines = b.lines.map(l => '<tr><td>' + l.name + ' x' + l.qty + '</td><td>' + l.amount + '</td><td><button onclick="removeBillItem(' + b.bill_id + ', ' + l.product_id + ')">Remove</button></td></tr>').join('');
+  $('bill').innerHTML = `
+    <table>${lines}<tr class="total"><td>Total</td><td>₹${b.total}</td></tr></table>
+    <img class="qr" alt="UPI QR code" src="/api/qr?data=${encodeURIComponent(b.upi_link)}">
+    <div class="row">
+      <button onclick="pay(${b.bill_id}, 'upi')">Paid by UPI</button>
+      <button onclick="pay(${b.bill_id}, 'udhaar')">Add to udhaar</button>
+    </div>
+    <p id="payStatus" class="muted"></p>`;
+}
+
+async function removeBillItem(billId, productId) {
+  const r = await fetch('/api/bills/' + billId + '/items/' + productId, {
+    method: 'DELETE', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({customer_id: customerId})
+  });
+  const d = await r.json();
+  if (!r.ok) {
+    add('error', d.detail || 'Could not remove that item');
+    return;
+  }
+  if (d.cancelled) {
+    $('bill').textContent = 'Bill canceled; no items remain.';
+  } else {
+    showBill(d);
+  }
+  add('agent', d.reply);
+}
+
+async function pay(billId, method) {
+  document.querySelectorAll('#bill button').forEach(b => b.disabled = true);  // no double payment
+  const r = await fetch(`/api/bills/${billId}/pay`, {method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({customer_id: customerId, method})});
+  const d = await r.json();
+  $('payStatus').textContent = method === 'udhaar'
+    ? (d.ok ? `Added to udhaar. Total due: ₹${d.udhaar_due}` : 'Could not add to udhaar')
+    : (d.ok ? 'Paid. Dhanyavaad!' : 'Already settled');
+  if (d.reply) add('agent', d.reply);
+  if (d.reply) $('bill').querySelectorAll('button').forEach(button => { button.disabled = true; });
+  if (d.closed) {
+    // Bill settled: show the confirmation briefly, then clear the counter for the next customer.
+    setTimeout(() => { clearCounter(); add('agent', 'Agla customer? Naam chuniye aur order boliye.'); }, 2500);
+  } else {
+    document.querySelectorAll('#bill button').forEach(b => b.disabled = false);
+  }
+}
+
+async function send(text) {
+  if (!text.trim()) return;
+  add('user', text);
+  const wait = add('agent pending', 'Typing…');
+  try {
+    const r = await fetch('/api/chat', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({role: 'customer', customer_id: customerId, text})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || r.statusText);
+    wait.className = 'msg agent'; wait.textContent = d.reply || '(no reply)';
+    if (d.bill) showBill(d.bill);
+  } catch (e) {
+    wait.className = 'msg error'; wait.textContent = 'Error: ' + e.message;
+  }
+}
+
+$('form').onsubmit = (e) => { e.preventDefault(); const t = $('text').value; $('text').value = ''; send(t); };
+document.querySelectorAll('.sample').forEach(b => b.onclick = () => send(b.textContent));
+attachMic($("mic"), send);
+loadCustomers();
+</script>
+</body>
+</html>

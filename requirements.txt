@@ -1,0 +1,13 @@
+﻿mcp[cli]>=1.9,<2
+ollama>=0.4
+fastapi>=0.110
+uvicorn>=0.29
+python-dotenv>=1.0
+qrcode>=7.4
+# Voice input: Sarvam is called over HTTP (httpx, via mcp); local Whisper is the fallback
+faster-whisper>=1.1
+av>=11,<17  # av 17+ breaks faster-whisper's audio decoding
+python-multipart>=0.0.9
+# GPU for Whisper (NVIDIA, CUDA 12). Without these it runs on CPU, much slower.
+nvidia-cublas-cu12; sys_platform != "darwin"
+nvidia-cudnn-cu12>=9,<10; sys_platform != "darwin"

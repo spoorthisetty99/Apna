@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Store dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23e9f3e9%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-style=%22italic%22 font-weight=%22700%22 fill=%22%23267343%22%3Ea%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/customer.css">
+  <link rel="stylesheet" href="/css/owner-features.css">
+  <link rel="stylesheet" href="/css/analytics.css">
+  <link rel="stylesheet" href="/css/agent.css">
+</head>
+<body class="owner">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">a</span><span><b>apna</b><small>STORE ASSISTANT</small></span></a>
+      <div class="store-switch"><div class="store-avatar shop-initials"></div><div><b class="shop-name"></b><small class="shop-location"></small></div></div>
+      <div class="nav-label">STORE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-view="inventory"><span class="nav-icon">▤</span> Inventory <span class="nav-alert hidden" id="badge-low"></span></button>
+        <button class="nav-item" data-view="orders"><span class="nav-icon">⇄</span> Supplier orders <span class="nav-alert hidden" id="badge-orders"></span></button>
+        <button class="nav-item" data-view="approvals"><span class="nav-icon">✓</span> Approvals <span class="nav-alert warn hidden" id="badge-approvals"></span></button>
+      </nav>
+      <div class="nav-label">CUSTOMERS</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span> Customers</button>
+        <button class="nav-item" data-view="udhar"><span class="nav-icon">₹</span> Udhār <span class="nav-alert hidden" id="badge-udhar"></span></button>
+        <button class="nav-item" data-view="demand"><span class="nav-icon">↗</span> Demand</button>
+      </nav>
+      <div class="nav-label">AGENT</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="activity"><span class="nav-icon">≡</span> Activity log</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="help-link" id="reset-demo" title="Rebuild the database from data/csv and clear chats">↺ &nbsp; Reset demo data</button>
+        <div class="user-profile"><div class="owner-avatar shop-initials"></div><div><b>Store owner</b><small class="shop-name"></small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span class="shop-name"></span> <span>/</span> <b id="crumb">Overview</b></div>
+        <div class="top-actions">
+          <span class="today" id="today"></span>
+          <a class="view-store" href="/customer" target="_blank">◉ &nbsp;Customer kiosk</a>
+          <button class="agent-toggle" id="agent-toggle" title="Ask the store agent"><span class="agent-spark">✳</span> Ask agent</button>
+        </div>
+      </header>
+      <section class="page-heading"><div><div class="eyebrow"><span class="live-pulse"></span> LIVE FROM YOUR STORE</div><h1 id="page-title"></h1><p id="page-subtitle"></p></div></section>
+      <section id="view"></section>
+    </main>
+  </div>
+
+  <!-- Store agent: available on every page -->
+  <aside class="agent-drawer" id="agent-drawer" aria-label="Store agent" aria-hidden="true">
+    <header class="drawer-head">
+      <div class="drawer-avatar">✳</div>
+      <div><b>Store agent</b><small><i></i> Sees live stock, orders, sales &amp; udhār</small></div>
+      <button class="drawer-close" id="agent-close" aria-label="Close">×</button>
+    </header>
+    <div class="drawer-thread" id="agent-thread"></div>
+    <div class="drawer-chips" id="agent-chips"></div>
+    <form class="drawer-composer" id="agent-form" autocomplete="off">
+      <button type="button" class="drawer-mic" id="agent-mic" title="Bolo">🎤</button>
+      <input id="agent-input" placeholder="Kya kya khatam ho raha hai?">
+      <button class="drawer-send" aria-label="Send">↑</button>
+    </form>
+  </aside>
+
+  <div class="modal-backdrop hidden" id="vendor-modal" role="dialog" aria-modal="true" aria-labelledby="vendor-title">
+    <div class="vendor-modal-card"><button class="modal-close" data-close-modal aria-label="Close">×</button><span class="modal-kicker">SUPPLIER ORDER</span><h2 id="vendor-title">Reorder from supplier</h2><p class="modal-description">The agent drafted this from your stock levels. Approve to send it to the supplier.</p><label>Product<input id="vendor-product" readonly></label><label>Supplier<input id="vendor-name" readonly></label><label>Message<textarea id="vendor-message" rows="7" readonly></textarea></label><div class="modal-actions"><button class="secondary-button" id="copy-vendor-message">Copy message</button><button class="secondary-button" id="reject-vendor">Reject</button><button class="primary-button" id="approve-vendor">Approve &amp; send</button></div></div>
+  </div>
+  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="vendor-modal-card detail-card"><button class="modal-close" data-close-detail aria-label="Close">×</button><span class="modal-kicker" id="detail-kicker"></span><h2 id="detail-title"></h2><div class="explain" id="detail-explain"></div><div id="detail-body"></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/js/voice.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/owner.js"></script>
+</body>
+</html>

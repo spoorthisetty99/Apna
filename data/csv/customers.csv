@@ -1,0 +1,6 @@
+customer_id,name,phone,address,preferred_language,khata_balance
+CUST001,Priya Sharma,+91-99000-11101,"Flat 204, Green View Apartments, Indiranagar",Hinglish,120
+CUST002,Rahul Verma,+91-99000-11102,"12th Main, HAL 2nd Stage",Hinglish,0
+CUST003,Sunita Nair,+91-99000-11103,"House 45, 3rd Cross, Koramangala 4th Block",English,350
+CUST004,Arjun Reddy,+91-99000-11104,"PG Room 14, BTM Layout 2nd Stage",Hinglish,60
+CUST005,Meena Kulkarni,+91-99000-11105,"18, 7th Cross, Jayanagar 3rd Block",Hindi,0

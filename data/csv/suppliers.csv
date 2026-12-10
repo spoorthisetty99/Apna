@@ -1,0 +1,4 @@
+supplier_id,name,contact_person,phone,whatsapp,categories,lead_time_days,upi_id
+SUP001,Sri Balaji FMCG Distributors,Ramesh Gupta,+91-98000-00101,+91-98000-00101,Biscuits & Snacks; Noodles & Instant Food; Beverages; Personal Care; Household,1,balajifmcg@fakeupi
+SUP002,Kaveri Dairy & Fresh Supplies,Manjunath Gowda,+91-98000-00102,+91-98000-00102,Dairy & Bread; Eggs,1,kaveridairy@fakeupi
+SUP003,Annapurna Wholesale Staples,Suresh Agarwal,+91-98000-00103,+91-98000-00103,Staples & Grains; Cooking Oil & Ghee; Spices & Masala,2,annapurnastaples@fakeupi

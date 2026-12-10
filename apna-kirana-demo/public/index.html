@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apna Store — Kirana assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/customer.css">
+  <link rel="stylesheet" href="/css/owner-features.css">
+  <link rel="stylesheet" href="/css/analytics.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">a</span><span><b>apna</b><small>STORE ASSISTANT</small></span></a>
+      <div class="store-switch"><div class="store-avatar">KS</div><div><b>Kumar's Kirana</b><small>Indiranagar, Bengaluru</small></div><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-view="inventory"><span class="nav-icon">▤</span> Inventory <span class="nav-alert">4</span></button>
+        <button class="nav-item" data-view="demand"><span class="nav-icon">↗</span> Demand</button>
+        <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span> Customers</button>
+        <button class="nav-item" data-view="udhar"><span class="nav-icon">₹</span> Udhār <span class="nav-alert" id="udhar-count">2</span></button>
+      </nav>
+      <div class="nav-label tools-label">YOUR TOOLS</div>
+      <div class="tool-card"><span class="tool-dot">✳</span><div><b>Store agent</b><small>Ready to take orders</small></div><span class="online-dot"></span></div>
+      <div class="sidebar-bottom"><div class="help-link">ⓘ &nbsp; Help & getting started</div><div class="user-profile"><div class="owner-avatar">RK</div><div><b>Ramesh Kumar</b><small>Store owner</small></div><span class="more">···</span></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="top-actions"><span class="today">Tuesday, 10 December</span><button class="icon-button" aria-label="Notifications">♧<i></i></button><a class="view-store" id="view-switch" href="/customer.html" style="text-decoration:none">◉ &nbsp; Customer view</a></div></header>
+      <section class="page-heading" id="page-heading"><div><div class="eyebrow"><span class="live-pulse"></span> YOUR STORE, IN SYNC</div><h1 id="page-title">Good morning, Ramesh <span>☀️</span></h1><p id="page-subtitle">Here's what's happening at your store today.</p></div><button class="date-button">▦ &nbsp; Today <span>⌄</span></button></section>
+      <section class="stats-grid" id="stats">
+        <article class="stat-card"><div class="stat-top"><span>Orders today</span><span class="stat-icon lilac">▣</span></div><div class="stat-value" id="order-count">18</div><div class="stat-note"><span class="up">↑ 12%</span> vs. yesterday</div><div class="sparkline purple">▁▂▂▃▂▄▅▃▆▅▇</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Today's sales</span><span class="stat-icon mint">₹</span></div><div class="stat-value" id="sales-total">₹4,280</div><div class="stat-note"><span class="up">↑ 8%</span> vs. yesterday</div><div class="sparkline green">▁▂▃▂▄▃▅▄▆▅▇</div></article>
+        <article class="stat-card"><div class="stat-top"><span>Needs restocking</span><span class="stat-icon amber">⚑</span></div><div class="stat-value">4 <small>items</small></div><div class="stat-note"><span class="warning-text">2 items</span> almost out</div><div class="stock-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Regular customers</span><span class="stat-icon blue">♙</span></div><div class="stat-value">126</div><div class="stat-note"><span class="up">↑ 6 new</span> this month</div><div class="customer-dots"><b>AS</b><b>PM</b><b>+4</b><span>this week</span></div></article>
+      </section>
+
+      <section class="bottom-grid" id="lower-panels">
+        <article class="low-stock-card"><div class="lower-heading"><div><h2>Running low</h2><p>Items that may need a reorder</p></div><button class="text-link" data-view="inventory">View inventory →</button></div><div class="stock-row"><div class="stock-product"><span class="stock-emoji milk-emoji">🥛</span><div><b>Britannia Toned Milk</b><small>Dairy · 500 ml</small></div></div><div class="stock-level"><b class="critical">Out of stock</b><small><span class="bar"><i style="width:0"></i></span> 0 units</small></div><button class="reorder-button" data-product="Britannia Toned Milk">Reorder</button></div><div class="stock-row"><div class="stock-product"><span class="stock-emoji oil-emoji">🫗</span><div><b>Fortune Sunflower Oil</b><small>Cooking · 1 L</small></div></div><div class="stock-level"><b class="low">2 units left</b><small><span class="bar"><i style="width:20%"></i></span> Min. 10</small></div><button class="reorder-button" data-product="Fortune Sunflower Oil">Reorder</button></div><div class="stock-row"><div class="stock-product"><span class="stock-emoji rice-emoji">🍚</span><div><b>Aashirvaad Atta</b><small>Staples · 5 kg</small></div></div><div class="stock-level"><b class="low">3 units left</b><small><span class="bar"><i style="width:30%"></i></span> Min. 8</small></div><button class="reorder-button" data-product="Aashirvaad Atta">Reorder</button></div><div class="stock-row last"><div class="stock-product"><span class="stock-emoji chai-emoji">☕</span><div><b>Tata Tea Gold</b><small>Beverages · 500 g</small></div></div><div class="stock-level"><b class="low">4 units left</b><small><span class="bar"><i style="width:40%"></i></span> Min. 10</small></div><button class="reorder-button" data-product="Tata Tea Gold">Reorder</button></div></article>
+        <article class="activity-card"><div class="lower-heading"><div><h2>Recent activity</h2><p>Your store at a glance</p></div><button class="more-button">···</button></div><div class="activity-entry"><span class="activity-icon sale">₹</span><div><b>New order received</b><small>Priya M. · ₹142.00</small></div><time>2 min ago</time></div><div class="activity-entry"><span class="activity-icon restock">↻</span><div><b>Stock updated</b><small>Maggi 2-Minute Noodles · +24 units</small></div><time>18 min ago</time></div><div class="activity-entry"><span class="activity-icon regular">♙</span><div><b>Regular customer returned</b><small>Arjun S. placed an order</small></div><time>41 min ago</time></div><button class="all-activity">View all activity →</button></article>
+      </section>
+      <section id="alternate-view" class="alternate-view hidden"></section>
+    </main>
+  </div>
+  <div class="modal-backdrop hidden" id="vendor-modal" role="dialog" aria-modal="true" aria-labelledby="vendor-title">
+    <div class="vendor-modal-card"><button class="modal-close" data-close-modal aria-label="Close">×</button><span class="modal-kicker">SUPPLIER ORDER</span><h2 id="vendor-title">Prepare vendor order</h2><p class="modal-description">Review the reorder details and prepare a message to your supplier.</p><label>Product<input id="vendor-product" readonly></label><label>Supplier<input id="vendor-name" value="Kumar Wholesale Distributors"></label><label>Order quantity<input id="vendor-quantity" type="number" min="1" value="24"></label><label>Message<textarea id="vendor-message" rows="3"></textarea></label><div class="modal-actions"><button class="secondary-button" id="copy-vendor-message">Copy message</button><button class="primary-button" id="mark-vendor-ordered">Mark order placed</button></div></div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/js/kirana.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirana owner</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Kirana owner <span class="muted">shop dashboard</span></h1>
+  <span id="servers" class="muted"></span>
+  <button id="reset" title="Fresh database, empty chats and log">Reset demo</button>
+</header>
+<main class="owner">
+  <section class="card">
+    <h2>Approvals</h2>
+    <div id="approvals" class="muted">Nothing waiting</div>
+  </section>
+  <section class="card">
+    <h2>Low stock</h2>
+    <div id="low"></div>
+    <h2>Recent bills</h2>
+    <div id="bills"></div>
+  </section>
+  <section class="card chat">
+    <h2>Ask your assistant</h2>
+    <div id="messages"></div>
+    <form id="form">
+      <input id="text" autocomplete="off" placeholder="Kya kya khatam ho raha hai?">
+      <button type="button" id="mic" title="Speak your order">🎤 Bolo</button>
+      <button>Send</button>
+    </form>
+  </section>
+  <section class="card wide">
+    <h2>Live MCP tool calls</h2>
+    <table id="events" class="events"></table>
+  </section>
+</main>
+<script src="/js/voice.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+function renderApprovals(items) {
+  if (!items.length) { $('approvals').innerHTML = 'Nothing waiting'; return; }
+  $('approvals').innerHTML = items.map(a => {
+    let body = `<pre>${esc(a.detail || JSON.stringify(a.args))}</pre>`;
+    if (a.status === 'pending') {
+      body += `<div class="row"><button onclick="decide(${a.id}, 'approve')">Approve</button>
+               <button onclick="decide(${a.id}, 'reject')">Reject</button></div>`;
+    }
+    return `<div class="approval ${a.status}"><b>${esc(a.title)}</b> <span class="tag">${a.status}</span>${body}</div>`;
+  }).join('');
+}
+
+async function decide(id, decision) {
+  await fetch(`/api/approvals/${id}/${decision}`, {method: 'POST'});
+  refresh();
+}
+
+const last = {};
+function changed(key, value) {
+  const json = JSON.stringify(value);
+  if (last[key] === json) return false;
+  last[key] = json;
+  return true;
+}
+
+async function refresh() {
+  let s;
+  try { s = await (await fetch('/api/state')).json(); } catch { return; }
+  $('servers').textContent = Object.entries(s.servers).map(([k, v]) => `${k} (${v})`).join(' · ');
+  // Only redraw a section when its data changed, so buttons aren't replaced while you click them.
+  if (changed('approvals', s.approvals)) renderApprovals(s.approvals);
+  if (changed('low', s.low_stock)) $('low').innerHTML = s.low_stock.length
+    ? '<table>' + s.low_stock.map(p => `<tr><td>${esc(p.name)}</td><td class="${p.stock === 0 ? 'out' : 'lowtxt'}">${p.stock === 0 ? 'out' : p.stock + ' left'}</td></tr>`).join('') + '</table>'
+    : '<span class="muted">All good</span>';
+  if (changed('bills', s.bills)) $('bills').innerHTML = s.bills.length
+    ? '<table>' + s.bills.map(b => `<tr><td>#${b.bill_id} ${esc(b.customer)}</td><td>₹${b.total}</td><td><span class="tag">${b.status}</span></td></tr>`).join('') + '</table>'
+    : '<span class="muted">No bills yet</span>';
+  if (changed('events', s.events)) $('events').innerHTML = '<tr><th>Time</th><th>Who</th><th>Tool</th><th>Arguments</th><th>Result</th></tr>' +
+    s.events.map(e => `<tr class="${e.status}"><td>${e.at}</td><td>${esc(e.actor)}</td><td><code>${esc(e.tool)}</code>
+      ${e.status !== 'ok' ? `<span class="tag">${e.status}</span>` : ''}</td>
+      <td><code>${esc(JSON.stringify(e.args))}</code></td><td><code>${esc(e.result)}</code></td></tr>`).join('');
+}
+
+function add(who, text) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + who; div.textContent = text;
+  $('messages').appendChild(div); $('messages').scrollTop = 1e9;
+  return div;
+}
+
+$('form').onsubmit = async (e) => {
+  e.preventDefault();
+  const text = $('text').value; if (!text.trim()) return; $('text').value = '';
+  add('user', text);
+  const wait = add('agent pending', 'Thinking…');
+  try {
+    const r = await fetch('/api/chat', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({role: 'owner', text})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.detail || r.statusText);
+    wait.className = 'msg agent'; wait.textContent = d.reply || '(no reply)';
+  } catch (err) { wait.className = 'msg error'; wait.textContent = 'Error: ' + err.message; }
+  refresh();
+};
+
+$('reset').onclick = async () => {
+  if (!confirm('Reset the demo database, chats and log?')) return;
+  await fetch('/api/reset', {method: 'POST'});
+  $('messages').innerHTML = '';
+  refresh();
+};
+
+attachMic($("mic"), (t) => { $("text").value = t; $("form").requestSubmit(); });
+
+refresh();
+setInterval(refresh, 1500);
+</script>
+</body>
+</html>

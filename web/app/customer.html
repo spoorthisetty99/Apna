@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Order at the counter</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23e9f3e9%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-style=%22italic%22 font-weight=%22700%22 fill=%22%23267343%22%3Ea%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/kiosk.css">
+</head>
+<body class="kiosk">
+
+  <!-- 1. Welcome: who is ordering? -->
+  <section class="screen" id="welcome">
+    <div class="lang-switch top" role="group" aria-label="Language"></div>
+    <div class="welcome-card">
+      <div class="kiosk-brand"><span class="mark">a</span><b class="shop-name">Apna Kirana</b></div>
+      <h1 data-t="hello"></h1>
+      <p class="lead" data-t="who"></p>
+      <div class="people" id="people"></div>
+      <form class="phone-row" id="phone-form" autocomplete="off">
+        <input id="phone" inputmode="tel" data-ph="phone">
+        <button data-t="find"></button>
+      </form>
+      <div class="phone-results" id="phone-results"></div>
+    </div>
+  </section>
+
+  <!-- 2. Chat with the store agent -->
+  <section class="screen hidden" id="chat-screen">
+    <header class="kiosk-head">
+      <div class="kiosk-brand small"><span class="mark">a</span><b class="shop-name">Apna Kirana</b></div>
+      <div class="hello" id="hello"></div>
+      <div class="lang-switch" role="group" aria-label="Language"></div>
+      <button class="end" id="end-session" data-t="end"></button>
+    </header>
+    <main class="kiosk-main" id="kiosk-main">
+      <div class="chat-col">
+        <div class="thread" id="thread"></div>
+        <div class="chips" id="chips"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <button type="button" class="mic" id="mic" title="🎤">🎤</button>
+          <input id="text" data-ph="type">
+          <button class="send" aria-label="Send">➤</button>
+        </form>
+        <p class="hint" data-t="hint"></p>
+      </div>
+      <aside class="bill hidden" id="bill">
+        <div class="bill-head"><h2 data-t="yourBill"></h2><button class="cancel-order" id="cancel-order" data-t="cancelOrder"></button></div>
+        <div class="bill-lines" id="bill-lines"></div>
+        <div class="bill-total"><span data-t="total"></span><b id="bill-total">₹0</b></div>
+        <img class="qr" id="qr" alt="UPI QR code">
+        <p class="scan" data-t="scan"></p>
+        <div class="pay">
+          <button class="pay-upi" data-pay="upi" data-t="paidUpi"></button>
+          <button class="pay-udhaar" data-pay="udhaar" data-t="udhaar"></button>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- 3. Done -->
+  <section class="screen hidden" id="done">
+    <div class="done-card">
+      <div class="big-emoji">🙏</div>
+      <h1 data-t="thanks"></h1>
+      <p id="done-text"></p>
+      <p class="countdown" id="countdown"></p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/voice.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/kiosk.js"></script>
+</body>
+</html>

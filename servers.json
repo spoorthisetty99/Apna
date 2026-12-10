@@ -1,0 +1,22 @@
+{
+  "inventory": {
+    "command": "python",
+    "args": ["servers/inventory_mcp.py"],
+    "env": { "KIRANA_DB": "${KIRANA_DB}" }
+  },
+  "billing": {
+    "command": "python",
+    "args": ["servers/billing_mcp.py"],
+    "env": { "KIRANA_DB": "${KIRANA_DB}", "SHOP_UPI_ID": "${SHOP_UPI_ID}", "SHOP_NAME": "${SHOP_NAME}" }
+  },
+  "memory": {
+    "command": "python",
+    "args": ["servers/memory_mcp.py"],
+    "env": { "KIRANA_DB": "${KIRANA_DB}" }
+  },
+  "supplier": {
+    "command": "python",
+    "args": ["servers/supplier_mcp.py"],
+    "env": { "KIRANA_DB": "${KIRANA_DB}", "SHOP_NAME": "${SHOP_NAME}" }
+  }
+}

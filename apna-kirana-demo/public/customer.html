@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order from Kumar's Kirana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/customer.css">
+  <link rel="stylesheet" href="/css/customer-page.css">
+</head>
+<body class="customer-page">
+  <header class="customer-topbar"><a class="customer-brand" href="/"><span class="welcome-mark">a</span><span><b>apna</b><small>LOCAL KIRANA, CLOSE TO HOME</small></span></a><a class="back-owner" href="/">← &nbsp; Owner dashboard</a></header>
+  <main class="customer-screen">
+    <div class="customer-welcome"><div><span>YOUR NEIGHBOURHOOD STORE</span><h2>Apna Kirana <i>✳</i></h2><p>Good things, just around the corner.</p></div><div class="store-open"><i></i> Open now <small>· Closes at 10 PM</small></div></div>
+    <div class="customer-chat-layout">
+      <div class="customer-chat-card">
+        <div class="store-chat-head"><div class="store-chat-avatar">AK</div><div><b>Kumar's Kirana <span class="verified">✓</span></b><small><i></i> Usually replies instantly</small></div><span class="dots-button">···</span></div>
+        <div class="customer-messages" id="customer-messages">
+          <div class="chat-date">TODAY</div>
+          <div class="store-message-row"><div class="store-small-avatar">AK</div><div class="store-message">Namaste Ananya ji! 👋<br>What can I get for you today?<time>10:41 AM</time></div></div>
+          <div class="customer-message-row"><div class="customer-message">Bhaiya, 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha.<time>10:42 AM <span>✓✓</span></time></div></div>
+          <div class="store-message-row"><div class="store-small-avatar">AK</div><div class="store-message">Haan ji! Pichli baar aapne <b>Parle-G Gold</b> liya tha, woh add kar diya. 😊<br><br>Britannia doodh abhi khatam hai. <b>Amul Taaza</b> same size mein available hai — chalega?<time>10:42 AM</time></div></div>
+          <div class="suggestion-row"><span>QUICK REPLY</span><button data-customer-reply="Haan bhaiya, Amul Taaza de do">Haan, chalega ✓</button><button data-customer-reply="Nahi, doodh mat bhejna">Doodh nahi chahiye</button></div>
+        </div>
+        <form class="customer-message-form" id="customer-message-form"><button type="button" class="customer-attach">＋</button><input id="customer-message-input" placeholder="Message Kumar's Kirana..." autocomplete="off"><button class="customer-send" aria-label="Send message">↑</button></form>
+        <div class="secure-note">✳ &nbsp;Your friendly neighbourhood store, always a message away</div>
+      </div>
+      <aside class="customer-order-card"><div class="customer-order-title"><div><h3>Your order</h3><span>DRAFT · Updated just now</span></div><span class="draft-status">In progress</span></div><div class="customer-order-items" id="customer-order-items"></div><div class="customer-total"><span>Estimated total</span><b id="customer-total">₹76</b></div><div class="delivery-info"><span>⌖</span><div><b>Delivering to</b><small>12, 2nd Cross, Indiranagar</small></div><button type="button" id="change-address">Change</button></div><div class="customer-order-foot">You can confirm your order right here in the chat. No checkout forms, promise. 🌿</div>
+        <section class="previous-order"><div class="previous-order-heading"><div><h3>Previous order</h3><small>Delivered · Sunday, 7 Dec</small></div><span class="previous-order-total">₹92</span></div><div class="previous-order-items"><span>🥛 Amul Taaza Milk</span><span>🍪 Parle-G Gold</span><span>🍞 Milk Bread</span></div><button class="order-again" id="order-again">↻ &nbsp; Order these again</button></section>
+      </aside>
+    </div>
+    <div class="customer-promise"><span>✦</span> Your regular picks, remembered <b>·</b> Local store, personal service <b>·</b> No app download needed</div>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="/js/customer.js"></script>
+</body>
+</html>

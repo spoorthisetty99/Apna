@@ -1,0 +1,34 @@
+customer_id,order_id,date,product_id,product_name,quantity,unit_price,line_total
+CUST001,ORD-1001,2026-11-28,P003,Britannia Good Day Cashew Cookies 100g,2,25,50
+CUST001,ORD-1001,2026-11-28,P002,Nandini Blue Toned Milk 500ml,2,24,48
+CUST001,ORD-1001,2026-11-28,P033,Brooke Bond Red Label Tea 250g,1,145,145
+CUST001,ORD-1006,2026-12-04,P003,Britannia Good Day Cashew Cookies 100g,1,25,25
+CUST001,ORD-1006,2026-12-04,P001,Maggi 2-Minute Masala Noodles 70g,3,14,42
+CUST001,ORD-1006,2026-12-04,P007,Nandini Curd 500ml,1,26,26
+CUST002,ORD-1002,2026-11-29,P001,Maggi 2-Minute Masala Noodles 70g,4,14,56
+CUST002,ORD-1002,2026-11-29,P011,Farm Fresh Eggs Pack of 6,1,48,48
+CUST002,ORD-1002,2026-11-29,P010,Modern White Sandwich Bread 400g,1,45,45
+CUST002,ORD-1002,2026-11-29,P008,Amul Pasteurised Butter 100g,1,60,60
+CUST002,ORD-1007,2026-12-05,P004,Britannia Bourbon Chocolate Cream 120g,2,30,60
+CUST002,ORD-1007,2026-12-05,P036,Coca-Cola Soft Drink 750ml,1,40,40
+CUST002,ORD-1007,2026-12-05,P039,Lay's Classic Salted Potato Chips 50g,2,20,40
+CUST003,ORD-1003,2026-11-30,P012,Aashirvaad Shudh Chakki Atta 5kg,1,245,245
+CUST003,ORD-1003,2026-11-30,P016,Tata Sampann Toor Dal 1kg,1,175,175
+CUST003,ORD-1003,2026-11-30,P024,Fortune Sunlite Refined Sunflower Oil 1L,1,135,135
+CUST003,ORD-1003,2026-11-30,P019,Tata Iodised Salt 1kg,1,28,28
+CUST003,ORD-1008,2026-12-06,P005,Britannia Marie Gold Biscuits 250g,1,40,40
+CUST003,ORD-1008,2026-12-06,P034,Bru Instant Coffee 50g,1,115,115
+CUST003,ORD-1008,2026-12-06,P002,Nandini Blue Toned Milk 500ml,2,24,48
+CUST004,ORD-1004,2026-12-01,P006,Parle-G Original Gluco Biscuits 100g,3,10,30
+CUST004,ORD-1004,2026-12-01,P001,Maggi 2-Minute Masala Noodles 70g,2,14,28
+CUST004,ORD-1004,2026-12-01,P040,Kurkure Masala Munch 75g,2,20,40
+CUST004,ORD-1009,2026-12-07,P045,Colgate Strong Teeth Toothpaste 100g,1,68,68
+CUST004,ORD-1009,2026-12-07,P046,Dettol Original Bathing Soap 125g,1,45,45
+CUST004,ORD-1009,2026-12-07,P002,Nandini Blue Toned Milk 500ml,1,24,24
+CUST005,ORD-1005,2026-12-02,P018,Madhur Pure Refined Sugar 1kg,2,52,104
+CUST005,ORD-1005,2026-12-02,P014,Sona Masoori Raw Rice 1kg,2,62,124
+CUST005,ORD-1005,2026-12-02,P026,Nandini Pure Cow Ghee 200ml,1,145,145
+CUST005,ORD-1005,2026-12-02,P031,MTR Sambar Powder 100g,1,62,62
+CUST005,ORD-1010,2026-12-08,P009,Nandini Fresh Paneer 200g,1,95,95
+CUST005,ORD-1010,2026-12-08,P007,Nandini Curd 500ml,2,26,52
+CUST005,ORD-1010,2026-12-08,P048,Surf Excel Easy Wash Detergent 500g,1,75,75

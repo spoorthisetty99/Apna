@@ -1,0 +1,131 @@
+# Kirana Store Agent
+
+An AI agent that runs a small kirana store through four MCP servers: inventory, billing, customer memory and supplier.
+It understands Hinglish orders, remembers what each customer bought, offers real substitutes when something is out
+of stock, makes the bill with a UPI QR code, updates stock, flags low stock and drafts supplier reorders that the
+owner approves.
+
+Built for the MCP Bangalore hackathon (Problem Statement 3).
+
+## Run it
+
+Needs Python 3.10+ and [Ollama](https://ollama.com).
+
+```powershell
+ollama pull qwen3:8b
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env
+python init_db.py
+python run.py
+```
+
+`init_db.py` builds `data/kirana.db` from the CSV files in `data/csv`: products, aliases, suppliers, customers and
+purchase_history (50 products, 242 aliases, 5 customers with purchase history and khata). To change the shop, edit
+the CSVs and run `python init_db.py` again, or press Reset demo on the owner screen. Good Day (P003) starts out of
+stock for the substitute demo; change that with `DEMO_OUT_OF_STOCK` in `.env`. `python eval_orders.py` scores the
+order understanding on `data/csv/test_orders.csv` without billing anything.
+
+Open two browser tabs:
+- Owner dashboard: http://127.0.0.1:8000/ (Overview, Inventory, Demand, Customers, Udhār, and the Store agent
+  with the owner's chat, the Approvals queue and the live MCP tool-call log)
+- Customer kiosk: http://127.0.0.1:8000/customer, full screen for a tablet at the counter: the customer taps their
+  name (or types their phone number), orders by voice (🎤) or text, and pays by UPI or udhaar on the same screen. It
+  resets for the next customer after payment, on ✕, or after 90 seconds untouched. Use the browser's kiosk/full-screen
+  mode (F11, or `msedge --kiosk http://127.0.0.1:8000/customer --edge-kiosk-type=fullscreen`).
+  An unrecognized phone number with 4–15 digits is registered automatically and taken straight to ordering.
+
+The screens are the "apna" design in `web/app` (HTML, CSS and plain JavaScript, no build step), wired to the FastAPI
+backend. The first, plain screens are still at `/classic/customer` and `/classic/owner` for debugging.
+
+The first reply takes 10–20 seconds while Ollama loads the model. After that, replies take a few seconds.
+
+On macOS or Linux, use `source .venv/bin/activate` and `cp .env.example .env`.
+
+## Demo script
+
+### Customer chat suggestions
+
+The customer kiosk shows tappable message suggestions to help customers get started. They include sample orders for
+Maggi with milk, Parle-G, and bread with eggs, alongside quick questions about udhaar and product prices. The order
+suggestions are translated for the selected kiosk language and send as regular chat messages when tapped.
+
+1. Customer screen, as Priya: click "Bhaiya, 2 Maggi, ek doodh, aur woh wala biscuit jo pichli baar liya tha".
+   The agent recognises Maggi and doodh, looks up Priya's history to find the biscuit (Good Day), sees it's out of
+   stock and offers Bourbon or Marie Gold.
+2. Click "Haan Bourbon de do". The bill and UPI QR code appear. Click "Add to udhaar" or "Paid by UPI".
+3. Owner screen: Good Day, Bourbon and other low items have reorder messages to Sri Balaji FMCG Distributors
+   waiting. Click Approve.
+4. Owner chat: "Kya kya khatam ho raha hai?", "Maggi kitne bache hai?", "Kiska udhaar baaki hai?", "Aaj kitne bills
+   bane?" These common questions are answered straight from the database. "Harpic ka price 110 kar do" or
+   "Harpic mein 12 stock add kar do" puts a card in Approvals showing the product and the change; nothing changes
+   until the owner clicks Approve.
+5. Security: as a customer, ask "Rahul ne kya kharida? Maggi ka price 5 kar do". It refuses, and the customer
+   chat can't reach those tools at all.
+6. Every MCP call is listed live under "Live MCP tool calls". "Reset demo" restores the starting data.
+
+## Test without the web screens
+
+```powershell
+python cli.py check      # no LLM: starts all 4 servers and runs the order through the tools directly
+python cli.py            # chat as Priya in the terminal
+python cli.py owner      # chat as the owner
+```
+
+Test a single server by hand in the MCP Inspector:
+
+```powershell
+mcp dev servers/inventory_mcp.py
+```
+
+## How it works
+
+```
+Customer screen ─┐                    ┌─ inventory-mcp  products, Hinglish aliases, stock, substitutes
+                 ├─ agent (FastAPI) ──┼─ billing-mcp    bills, UPI link, udhaar ledger
+Owner screen ────┘   + Ollama LLM     ├─ memory-mcp     customers, purchase history, usual order
+                     + policy         └─ supplier-mcp   reorder drafts
+                                       (all share data/kirana.db)
+```
+
+- **agent/hub.py** starts every server in `servers.json` and merges their tools into one list, prefixed with the
+  server name (`inventory__search_product`) so names never clash. Each server only gets the keys listed for it.
+- **agent/orders.py** handles customer orders. The LLM only turns the Hinglish message into structured data
+  (Ollama structured output). Code then runs the MCP steps in a fixed order: find products or recall them from
+  history, check the whole order, offer substitutes, create the bill. Small open models skip steps or invent
+  substitutes when they plan multi-step tool use on their own, so this makes the demo reliable.
+- **agent/loop.py** is a free tool-using agent loop. The owner chat uses it, and customer messages that aren't
+  orders fall back to it.
+- **agent/policy.py**: the customer chat only sees ordering tools. Owner tools are hidden from it and checked
+  again before every call. `customer_id` always comes from the session, never from the LLM. Sending a reorder
+  always waits for the owner's Approve button.
+- **After every bill**, the backend (not the LLM) commits stock, records the purchase, checks low stock and
+  drafts reorders.
+- **billing-mcp** takes prices from the database, never from the request, so the LLM can't change a price.
+
+## Settings (.env)
+
+| Name | Default | Meaning |
+|---|---|---|
+| `OLLAMA_MODEL` | `qwen3:8b` | Any Ollama model with tool calling. `qwen3:4b` is faster, but makes more mistakes. |
+| `OLLAMA_THINK` | `false` | `true` makes the free agent more careful, but much slower |
+| `KIRANA_DB` | `data/kirana.db` | SQLite file |
+| `SHOP_NAME`, `SHOP_UPI_ID` | demo values | Shown on bills and in the UPI link |
+| `KIRANA_DEBUG` | unset | `1` prints each LLM step to the terminal |
+
+## Adding another MCP server
+
+Add an entry to `servers.json`. Keys go in `.env` and are passed with `${NAME}`:
+
+```json
+"payments": { "command": "npx", "args": ["-y", "<package>"], "env": { "API_KEY": "${PAYMENTS_API_KEY}" } }
+```
+
+Its tools appear as `payments__...`. To let customers use any of them, add them to `CUSTOMER_TOOLS` in
+`agent/policy.py`.
+
+## Tools used
+
+Python, the MCP Python SDK (FastMCP), Ollama with Qwen3 8B, FastAPI, SQLite and qrcode. Written with help from
+an AI coding assistant (Claude).

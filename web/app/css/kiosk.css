@@ -1,0 +1,133 @@
+/* Counter kiosk: full screen, large type, big touch targets. Colours and fonts from the apna design (style.css). */
+body.kiosk{margin:0;height:100vh;overflow:hidden;background:#f3f6f1;font:500 18px 'DM Sans',sans-serif;color:var(--ink);
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.kiosk input{-webkit-user-select:text;user-select:text}
+.kiosk button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+.screen{height:100vh;display:flex;flex-direction:column}
+
+.kiosk-brand{display:flex;align-items:center;gap:12px}
+.kiosk-brand .mark{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#e2efe1;color:#267343;
+  font:italic 800 32px var(--serif)}
+.kiosk-brand b{font:800 30px var(--serif);letter-spacing:-1px}
+.kiosk-brand.small .mark{width:40px;height:40px;font-size:24px;border-radius:12px}
+.kiosk-brand.small b{font-size:22px}
+
+/* 1. welcome */
+#welcome{align-items:center;justify-content:center;padding:24px;
+  background:radial-gradient(circle at 20% 10%,#e7f2e5 0,transparent 45%),radial-gradient(circle at 90% 90%,#eef4e6 0,transparent 40%),#f3f6f1}
+.welcome-card{width:min(1100px,100%);text-align:center}
+.welcome-card .kiosk-brand{justify-content:center;margin-bottom:24px}
+.welcome-card h1{font:800 clamp(44px,6vw,76px) var(--serif);letter-spacing:-2px;margin:0}
+.lead{font-size:clamp(18px,2.1vw,26px);color:#5b665b;margin:10px 0 34px}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-bottom:30px}
+.person{border:1px solid #dfe8dc;background:#fff;border-radius:22px;padding:26px 12px 22px;display:flex;flex-direction:column;
+  align-items:center;gap:6px;box-shadow:0 6px 18px #1e3b2a10;transition:transform .12s,box-shadow .12s}
+.person:active{transform:scale(.97)}
+.person:hover{box-shadow:0 10px 26px #1e3b2a1c;border-color:#bcd8bd}
+.person .avatar{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#e2efe1;color:#2a6d42;
+  font:800 26px var(--serif);margin-bottom:6px}
+.person b{font-size:24px}
+.person small{font-size:15px;color:#8a938a}
+.person.small{flex-direction:row;padding:12px 20px;border-radius:16px;gap:14px}
+.person.small .avatar{width:46px;height:46px;font-size:17px;margin:0}
+.phone-row{display:flex;gap:12px;max-width:620px;margin:0 auto}
+.phone-row input{flex:1;font:500 22px 'DM Sans';padding:18px 22px;border:1px solid #d6e2d3;border-radius:16px;background:#fff;outline:none}
+.phone-row input:focus{border-color:#2d7345;box-shadow:0 0 0 4px #2d734520}
+.phone-row button{font:700 20px 'DM Sans';padding:0 28px;border:0;border-radius:16px;background:#2d7345;color:#fff}
+.phone-results{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:16px;color:#7a847a;font-size:18px}
+
+/* 2. chat */
+.kiosk-head{display:flex;align-items:center;gap:20px;padding:16px 28px;background:#fff;border-bottom:1px solid #e3ebe0}
+.hello{font:700 22px var(--serif);color:#2a6d42;margin-left:auto}
+.end{font:600 18px 'DM Sans';border:1px solid #e3d6d3;background:#fff;color:#9b3b36;border-radius:14px;padding:13px 20px}
+.kiosk-main{flex:1;min-height:0;display:grid;grid-template-columns:1fr;gap:22px;padding:22px 28px 18px}
+.kiosk-main.has-bill{grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr)}
+.chat-col{display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid #e3ebe0;border-radius:24px;overflow:hidden}
+.thread{flex:1;overflow-y:auto;padding:26px 26px 10px;display:flex;flex-direction:column;gap:14px;
+  background:#fbfcfa radial-gradient(#e7ede5 .7px,transparent .7px) 0 0/18px 18px}
+.msg{max-width:78%;padding:16px 20px;border-radius:22px;font-size:clamp(19px,1.6vw,23px);line-height:1.4;white-space:pre-wrap}
+.msg.agent{align-self:flex-start;background:#fff;border:1px solid #e6ece4;border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:#2d7345;color:#fff;border-bottom-right-radius:6px}
+.msg.typing{color:#8a938a;font-style:italic}
+.msg.error{background:#fdeeee;color:#9b3b36;border-color:#f3d2cf}
+.chips{display:flex;gap:12px;flex-wrap:wrap;padding:10px 22px 0}
+.chips button{font:600 18px 'DM Sans';border:1px solid #cfe2cd;background:#f1f8f0;color:#2a6d42;border-radius:999px;padding:13px 22px}
+.chips button:active{background:#dcefdb}
+.composer{display:flex;align-items:center;gap:14px;padding:16px 22px 8px}
+.composer input{flex:1;min-width:0;font:500 21px 'DM Sans';padding:20px 22px;border:1px solid #d6e2d3;border-radius:18px;background:#fff;outline:none}
+.composer input:focus{border-color:#2d7345;box-shadow:0 0 0 4px #2d734520}
+.mic{flex:0 0 auto;min-width:84px;height:84px;border-radius:42px;border:0;background:#2d7345;color:#fff;font-size:36px;
+  box-shadow:0 8px 20px #2d734540;padding:0 18px}
+.mic.recording{background:#d9534f;font:700 20px 'DM Sans';box-shadow:0 0 0 10px #d9534f30;animation:pulse 1.2s infinite}
+.mic:disabled{background:#8fb39a;font:600 16px 'DM Sans'}
+@keyframes pulse{50%{box-shadow:0 0 0 18px #d9534f18}}
+.send{flex:0 0 auto;width:68px;height:68px;border-radius:20px;border:0;background:#e2efe1;color:#2a6d42;font-size:28px}
+.hint{text-align:center;color:#8a938a;font-size:15px;margin:2px 0 14px}
+
+.bill{background:#fff;border:1px solid #e3ebe0;border-radius:24px;padding:22px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.bill-lines{flex:1 1 auto;min-height:70px;overflow-y:auto}  /* only the items scroll; total, QR and pay stay visible */
+.bill h2{font:800 28px var(--serif);margin:0 0 12px}
+.line{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #edf1eb}
+.line .em{width:44px;height:44px;border-radius:12px;background:#eef5ed;display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.line div{flex:1;min-width:0}
+.line b{display:block;font-size:18px}
+.line small{color:#8a938a;font-size:15px}
+.line strong{font-size:19px}
+.line .x{width:42px;height:42px;border-radius:50%;border:1px solid #ecdcd9;background:#fff;color:#b3443e;font-size:16px;flex:0 0 auto}
+.bill-total{flex:0 0 auto;display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 10px;font-size:20px}
+.bill-total b{font:800 40px var(--serif);color:#1e603b}
+.qr{flex:0 0 auto;width:200px;height:200px;align-self:center;border:1px solid #e3ebe0;border-radius:16px;padding:10px;background:#fff}
+.scan{text-align:center;color:#8a938a;font-size:15px;margin:8px 0 16px}
+.pay{display:flex;flex-direction:column;gap:12px;flex:0 0 auto}
+.pay button{font:700 21px 'DM Sans';padding:20px;border-radius:18px}
+.pay-upi{border:0;background:#2d7345;color:#fff}
+.pay-udhaar{border:1px solid #e9d9b5;background:#fff8e8;color:#8a5d14}
+.pay button:disabled{opacity:.5}
+
+/* 3. done */
+#done{align-items:center;justify-content:center;background:#2d7345;color:#fff;text-align:center;cursor:pointer}
+.big-emoji{font-size:110px}
+#done h1{font:800 clamp(52px,7vw,88px) var(--serif);margin:10px 0}
+#done p{font-size:clamp(20px,2.2vw,28px);margin:6px 0;opacity:.95}
+#done .countdown{font-size:17px;opacity:.7;margin-top:30px}
+
+.kiosk .toast{font-size:18px;padding:16px 24px;border-radius:14px;bottom:30px}
+
+/* Shorter landscape screens (1366x768 kiosks): smaller QR, pay buttons side by side. */
+@media (max-height:900px){
+  .bill{padding:18px}.bill h2{font-size:24px;margin-bottom:6px}
+  .line{padding:8px 0}.line .em{width:38px;height:38px}.line b{font-size:16px}
+  .bill-total{padding:10px 0 6px}.bill-total b{font-size:32px}
+  .qr{width:140px;height:140px;padding:6px}.scan{margin:4px 0 10px}
+  .pay{flex-direction:row}.pay button{flex:1;padding:16px 10px;font-size:18px}
+  .kiosk-head{padding:12px 24px}.kiosk-main{padding:16px 24px 12px}
+  .mic{min-width:72px;height:72px;font-size:30px}.composer input{padding:16px 20px}.send{width:60px;height:60px}
+}
+/* Portrait tablets: bill goes under the chat. */
+@media (max-aspect-ratio:1/1){
+  .kiosk-main.has-bill{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  .bill{max-height:52vh}
+  .qr{width:150px;height:150px}
+}
+@media (max-width:640px){
+  .kiosk-head{padding:12px 16px}.kiosk-brand.small b,.hello{display:none}
+  .kiosk-main{padding:12px 16px}
+  .mic{min-width:64px;height:64px;font-size:28px}
+}
+
+/* language switch, cancel order, lists inside messages */
+.lang-switch{display:flex;gap:4px;background:#eef3ec;border-radius:999px;padding:4px}
+.lang-switch button{border:0;background:transparent;border-radius:999px;padding:10px 16px;font:600 16px 'DM Sans','Noto Sans Devanagari';color:#4f6b52}
+.lang-switch button.on{background:#fff;color:#1e603b;box-shadow:0 2px 8px #1e3b2a18}
+.lang-switch.top{position:absolute;top:22px;right:26px}
+#welcome{position:relative}
+.kiosk-head .lang-switch{margin-left:auto}
+.kiosk-head .hello{margin-left:0}
+.bill-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.bill-head h2{margin:0}
+.cancel-order{border:1px solid #ecd2cf;background:#fff;color:#a8403a;border-radius:12px;padding:10px 14px;font:600 15px 'DM Sans'}
+.cancel-order:active{background:#fdeeee}
+.msg ul{margin:8px 0 0;padding-left:22px}
+.msg li{margin:3px 0}
+body.deva,body.deva button,body.deva input{font-family:'Noto Sans Devanagari','DM Sans',sans-serif}
+@media (max-width:900px){.lang-switch button{padding:8px 11px;font-size:14px}.kiosk-head{flex-wrap:wrap}}

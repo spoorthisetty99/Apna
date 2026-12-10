@@ -1,0 +1,51 @@
+product_id,name,brand,category,unit,price,stock,low_stock_threshold,supplier_id
+P001,Maggi 2-Minute Masala Noodles 70g,Nestle,Noodles & Instant Food,pack,14,45,15,SUP001
+P002,Nandini Blue Toned Milk 500ml,Nandini,Dairy & Bread,pouch,24,8,12,SUP002
+P003,Britannia Good Day Cashew Cookies 100g,Britannia,Biscuits & Snacks,pack,25,30,10,SUP001
+P004,Britannia Bourbon Chocolate Cream 120g,Britannia,Biscuits & Snacks,pack,30,6,10,SUP001
+P005,Britannia Marie Gold Biscuits 250g,Britannia,Biscuits & Snacks,pack,40,22,8,SUP001
+P006,Parle-G Original Gluco Biscuits 100g,Parle,Biscuits & Snacks,pack,10,60,20,SUP001
+P007,Nandini Curd 500ml,Nandini,Dairy & Bread,pouch,26,14,8,SUP002
+P008,Amul Pasteurised Butter 100g,Amul,Dairy & Bread,pack,60,12,5,SUP002
+P009,Nandini Fresh Paneer 200g,Nandini,Dairy & Bread,pack,95,4,5,SUP002
+P010,Modern White Sandwich Bread 400g,Modern,Dairy & Bread,loaf,45,10,6,SUP002
+P011,Farm Fresh Eggs Pack of 6,Local,Eggs,tray,48,18,6,SUP002
+P012,Aashirvaad Shudh Chakki Atta 5kg,Aashirvaad,Staples & Grains,bag,245,12,5,SUP003
+P013,Aashirvaad Shudh Chakki Atta 1kg,Aashirvaad,Staples & Grains,pack,55,20,8,SUP003
+P014,Sona Masoori Raw Rice 1kg,Local,Staples & Grains,kg,62,35,10,SUP003
+P015,India Gate Basmati Rice 1kg,India Gate,Staples & Grains,pack,125,15,5,SUP003
+P016,Tata Sampann Toor Dal 1kg,Tata Sampann,Staples & Grains,pack,175,14,6,SUP003
+P017,Tata Sampann Moong Dal 500g,Tata Sampann,Staples & Grains,pack,78,16,6,SUP003
+P018,Madhur Pure Refined Sugar 1kg,Madhur,Staples & Grains,pack,52,28,10,SUP003
+P019,Tata Iodised Salt 1kg,Tata,Staples & Grains,pack,28,32,10,SUP003
+P020,Fortune Besan Gram Flour 500g,Fortune,Staples & Grains,pack,65,11,5,SUP003
+P021,Rajdhani Maida Refined Flour 500g,Rajdhani,Staples & Grains,pack,32,15,5,SUP003
+P022,MTR Rava Sooji 500g,MTR,Staples & Grains,pack,38,19,6,SUP003
+P023,Tata Sampann Thick Poha 500g,Tata Sampann,Staples & Grains,pack,46,13,5,SUP003
+P024,Fortune Sunlite Refined Sunflower Oil 1L,Fortune,Cooking Oil & Ghee,pouch,135,9,10,SUP003
+P025,Fortune Kachi Ghani Mustard Oil 1L,Fortune,Cooking Oil & Ghee,bottle,165,11,5,SUP003
+P026,Nandini Pure Cow Ghee 200ml,Nandini,Cooking Oil & Ghee,pack,145,10,4,SUP002
+P027,Everest Turmeric Powder (Haldi) 100g,Everest,Spices & Masala,pack,42,24,8,SUP003
+P028,Everest Tikhalal Chilli Powder 100g,Everest,Spices & Masala,pack,56,20,8,SUP003
+P029,Everest Coriander Powder (Dhaniya) 100g,Everest,Spices & Masala,pack,36,18,6,SUP003
+P030,Everest Garam Masala 50g,Everest,Spices & Masala,pack,48,16,6,SUP003
+P031,MTR Sambar Powder 100g,MTR,Spices & Masala,pack,62,14,5,SUP003
+P032,Whole Cumin Seeds (Jeera) 100g,Local,Spices & Masala,pack,55,12,5,SUP003
+P033,Brooke Bond Red Label Tea 250g,Brooke Bond,Beverages,pack,145,18,6,SUP001
+P034,Bru Instant Coffee 50g,Bru,Beverages,pouch,115,14,5,SUP001
+P035,Nescafe Classic Coffee 45g,Nescafe,Beverages,jar,185,9,4,SUP001
+P036,Coca-Cola Soft Drink 750ml,Coca-Cola,Beverages,bottle,40,24,8,SUP001
+P037,Maaza Mango Drink 600ml,Maaza,Beverages,bottle,42,20,8,SUP001
+P038,Sunfeast Dark Fantasy Choco Fills 75g,Sunfeast,Biscuits & Snacks,pack,40,15,5,SUP001
+P039,Lay's Classic Salted Potato Chips 50g,Lay's,Biscuits & Snacks,pack,20,35,12,SUP001
+P040,Kurkure Masala Munch 75g,Kurkure,Biscuits & Snacks,pack,20,30,10,SUP001
+P041,Haldiram's Aloo Bhujia 200g,Haldiram's,Biscuits & Snacks,pack,55,18,6,SUP001
+P042,Yippee Magic Masala Noodles 70g,Sunfeast,Noodles & Instant Food,pack,14,25,10,SUP001
+P043,Kissan Fresh Tomato Ketchup 200g,Kissan,Noodles & Instant Food,pouch,45,16,5,SUP001
+P044,Cadbury Dairy Milk Chocolate 24g,Cadbury,Biscuits & Snacks,bar,20,40,15,SUP001
+P045,Colgate Strong Teeth Toothpaste 100g,Colgate,Personal Care,tube,68,20,6,SUP001
+P046,Dettol Original Bathing Soap 125g,Dettol,Personal Care,bar,45,22,8,SUP001
+P047,Clinic Plus Strong & Long Shampoo 175ml,Clinic Plus,Personal Care,bottle,110,12,4,SUP001
+P048,Surf Excel Easy Wash Detergent 500g,Surf Excel,Household,pack,75,16,6,SUP001
+P049,Vim Dishwash Bar 200g,Vim,Household,bar,22,28,10,SUP001
+P050,Harpic Power Plus Toilet Cleaner 500ml,Harpic,Household,bottle,105,5,6,SUP001
