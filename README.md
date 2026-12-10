@@ -28,9 +28,9 @@ stock for the substitute demo; change that with `DEMO_OUT_OF_STOCK` in `.env`. `
 order understanding on `data/csv/test_orders.csv` without billing anything.
 
 Open two browser tabs:
-- Owner dashboard: http://127.0.0.1:8000/ (Overview, Inventory, Demand, Customers, Udhār, and the Store agent
+- Owner dashboard: [http://127.0.0.1:8000/](https://9f88ksk2-8000.inc1.devtunnels.ms/) (Overview, Inventory, Demand, Customers, Udhār, and the Store agent
   with the owner's chat, the Approvals queue and the live MCP tool-call log)
-- Customer kiosk: http://127.0.0.1:8000/customer, full screen for a tablet at the counter: the customer taps their
+- Customer kiosk: [http://127.0.0.1:8000/customer](https://9f88ksk2-8000.inc1.devtunnels.ms/customer), full screen for a tablet at the counter: the customer taps their
   name (or types their phone number), orders by voice (🎤) or text, and pays by UPI or udhaar on the same screen. It
   resets for the next customer after payment, on ✕, or after 90 seconds untouched. Use the browser's kiosk/full-screen
   mode (F11, or `msedge --kiosk http://127.0.0.1:8000/customer --edge-kiosk-type=fullscreen`).
